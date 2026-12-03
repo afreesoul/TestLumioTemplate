@@ -1,6 +1,4 @@
 {
-  "main.hint": "点下面的按钮试试",
-  "main.clicked": "点了 {count} 次",
   "lgui.back": "返回",
   "lgui.requestFailed": "请求失败（{code}）",
   "lgui.time.day": "{n}天",

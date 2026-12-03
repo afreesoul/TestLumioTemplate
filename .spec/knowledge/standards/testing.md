@@ -56,7 +56,7 @@ SDD / TDD 两种模式，写计划时先定走哪种：在计划开头用一句�
 
 ## 项目测试栈与命令
 
-LGUI 0.6.0 自带 node:test、严格断言和确定性 headless 环境，测试文件在 Client/app/tests。开发中只跑新增文件，例如 `npm run lgui -- test tests/battle.test.ts`。全量 `npm test`；真实布局 `npm run lgui -- test tests/layout.test.ts --browser`。SDK 适配测试注入接口，不能据此宣称平台线上权限已验证。
+LGUI 0.6.0 自带 node:test、严格断言和确定性 headless 环境，测试文件在 Client/app/tests。开发中只跑新增文件，例如 `npm run lgui -- test tests/battle.test.ts`。全量 `npm test` 会依次运行 `test:logic`（配置、战斗、进度、主流程）和 `test:layout`（真实浏览器布局）。单独真实布局用 `npm run test:layout`。布局属性只在浏览器可读，不把布局测试混入 headless 执行。SDK 适配测试注入接口，不能据此宣称平台线上权限已验证。
 
 截图用 `npm run verify`，读取 Client/app/.lgui/build/verify 中 1920×1080、1280×720 和 1024×768 的真实截图，不移动缓存。浏览器交互还需覆盖开始、移动、升级选择、暂停和重试。完整时序可以通过固定步长模拟验证；实际手感、最低设备性能和 10～15 分钟平衡仍须完整试玩。
 

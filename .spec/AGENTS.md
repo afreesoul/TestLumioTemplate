@@ -29,7 +29,6 @@
 node .spec/tools/spec-lint.mjs
 npm run check
 npm test
-npm run lgui -- test tests/layout.test.ts --browser
 npm run verify
 npm run build
 npm run pack

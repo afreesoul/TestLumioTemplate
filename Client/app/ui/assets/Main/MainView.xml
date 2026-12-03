@@ -1,21 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1920,1080">
-  <displayList>
-    <graph id="n0" name="bg" xy="0,0" size="1920,1080" type="rect" lineSize="0" fillColor="#0e1621">
-      <relation target="" sidePair="width-width,height-height"/>
-    </graph>
-    <graph id="n4" name="safe" xy="0,0" size="1920,1080" touchable="false">
-      <relation target="" sidePair="width-width,height-height"/>
-    </graph>
-    <text id="n1" name="title" xy="360,380" size="1200,120" text="你好，LGUI" fontSize="64" color="#ffffff" align="center" vAlign="middle" autoSize="shrink" singleLine="true">
-      <relation target="n4" sidePair="center-center,middle-middle"/>
-    </text>
-    <text id="n3" name="status" xy="360,660" size="1200,56" text="" fontSize="32" color="#9fb3c8" align="center" vAlign="middle" autoSize="shrink" singleLine="true">
-      <relation target="n4" sidePair="center-center,middle-middle"/>
-    </text>
-    <component id="n2" name="button" src="button01" xy="840,560" size="240,72" pkg="cmn00001">
-      <relation target="n4" sidePair="center-center,middle-middle"/>
-      <Button title="点我"/>
-    </component>
-  </displayList>
+<component size="1920,1080" opaque="false">
+<controller name="screen" pages="0,ready,1,running,2,upgrade,3,paused,4,victory,5,defeat" selected="0"/>
+<displayList>
+<graph id="n0" name="menuPanel" xy="72,150" size="840,760" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#ed101f28" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></graph>
+<text id="n1" name="eyebrow" xy="116,185" size="700,48" text="星际救援行动 / FIRST LANDING" fontSize="26" color="#88b2b5" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></text>
+<text id="n2" name="title" xy="110,240" size="760,142" text="末日旅行" fontSize="100" color="#e1f9ed" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></text>
+<text id="n3" name="tagline" xy="116,385" size="700,56" text="把末日，留在身后。" fontSize="34" color="#abc6c5" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></text>
+<graph id="n4" name="menuDivider" xy="116,472" size="700,1" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#315254" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></graph>
+<text id="n5" name="planetLabel" xy="116,502" size="700,50" text="01  /  翡翠星" fontSize="38" color="#c4f6d8" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></text>
+<text id="n6" name="rescued" xy="116,566" size="680,46" text="" fontSize="26" color="#b5e7c9" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></text>
+<text id="n7" name="brief" xy="116,626" size="680,92" text="清理感染者，组合装备。&#10;击败第 10 分钟降临的星球核心，完成救援。" fontSize="27" color="#a5c1c3" align="left" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></text>
+<component id="n8" name="button" src="button01" pkg="cmn00001" xy="116,756" size="700,88"><relation target="" sidePair="center-center,middle-middle"/><Button title="登陆星球  →"/><gearDisplay controller="screen" pages="0"/></component>
+<text id="n9" name="travelNote" xy="116,858" size="700,36" text="首个星球已开放 · 其余航线建设中" fontSize="22" color="#729c9f" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="0"/></text>
+<graph id="n10" name="hudPanel" xy="40,26" size="1840,102" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#df101f28" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></graph>
+<text id="n11" name="brand" xy="68,48" size="280,58" text="末日旅行" fontSize="34" color="#bfe7d6" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<text id="n12" name="health" xy="370,38" size="300,42" text="" fontSize="28" color="#b4f0ce" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<text id="n13" name="experience" xy="370,82" size="400,32" text="" fontSize="22" color="#95b3b7" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<text id="n14" name="clock" xy="835,44" size="260,62" text="" fontSize="48" color="#eff9ed" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<text id="n15" name="kills" xy="1180,50" size="330,48" text="" fontSize="28" color="#c5d8d2" align="right" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<component id="n16" name="pauseButton" src="button01" pkg="cmn00001" xy="1610,44" size="240,64"><relation target="" sidePair="center-center,middle-middle"/><Button title="暂停  [P]"/><gearDisplay controller="screen" pages="1"/></component>
+<text id="n17" name="mission" xy="80,150" size="1760,50" text="" fontSize="27" color="#b6caca" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3"/></text>
+<text id="n18" name="bossHealth" xy="500,210" size="920,42" text="" fontSize="27" color="#f6a194" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3"/></text>
+<text id="n19" name="bossWarning" xy="550,264" size="820,54" text="危险预警 · 横向躲开冲撞" fontSize="32" color="#ffbd95" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1"/></text>
+<graph id="n20" name="equipmentPanel" xy="40,908" size="1840,140" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#e6101f28" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></graph>
+<text id="n21" name="equipment" xy="80,922" size="1760,42" text="" fontSize="27" color="#d0e9df" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<text id="n22" name="chips" xy="80,969" size="1760,32" text="" fontSize="23" color="#adc4cd" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<text id="n23" name="synergy" xy="80,1008" size="1760,28" text="" fontSize="21" color="#7ed5b4" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="1,2,3,4,5"/></text>
+<graph id="n24" name="upgradePanel" xy="260,310" size="1400,540" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#f5102029" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></graph>
+<text id="n25" name="upgradeTitle" xy="300,334" size="1320,65" text="装备升级" fontSize="46" color="#d8f5e4" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<text id="n26" name="upgradeHint" xy="300,405" size="1320,40" text="战斗已暂停 · 选择一项继续" fontSize="25" color="#8fb3b5" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<graph id="n27" name="choice0Panel" xy="300,470" size="420,334" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#192f38" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></graph>
+<text id="n28" name="choice0Title" xy="324,494" size="372,74" text="" fontSize="30" color="#d7f1e1" align="center" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<text id="n29" name="choice0Description" xy="328,580" size="364,100" text="" fontSize="25" color="#a3c2c4" align="left" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<component id="n30" name="choice0Button" src="button01" pkg="cmn00001" xy="328,710" size="364,65"><relation target="" sidePair="center-center,middle-middle"/><Button title="选择此装备"/><gearDisplay controller="screen" pages="2"/></component>
+<graph id="n31" name="choice1Panel" xy="745,470" size="420,334" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#192f38" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></graph>
+<text id="n32" name="choice1Title" xy="769,494" size="372,74" text="" fontSize="30" color="#d7f1e1" align="center" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<text id="n33" name="choice1Description" xy="773,580" size="364,100" text="" fontSize="25" color="#a3c2c4" align="left" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<component id="n34" name="choice1Button" src="button01" pkg="cmn00001" xy="773,710" size="364,65"><relation target="" sidePair="center-center,middle-middle"/><Button title="选择此装备"/><gearDisplay controller="screen" pages="2"/></component>
+<graph id="n35" name="choice2Panel" xy="1190,470" size="420,334" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#192f38" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></graph>
+<text id="n36" name="choice2Title" xy="1214,494" size="372,74" text="" fontSize="30" color="#d7f1e1" align="center" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<text id="n37" name="choice2Description" xy="1218,580" size="364,100" text="" fontSize="25" color="#a3c2c4" align="left" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="2"/></text>
+<component id="n38" name="choice2Button" src="button01" pkg="cmn00001" xy="1218,710" size="364,65"><relation target="" sidePair="center-center,middle-middle"/><Button title="选择此装备"/><gearDisplay controller="screen" pages="2"/></component>
+<graph id="n39" name="pausePanel" xy="550,350" size="820,440" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#f5102029" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="3"/></graph>
+<text id="n40" name="pauseTitle" xy="600,385" size="720,90" text="旅途暂停" fontSize="60" color="#d7f1e1" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="3"/></text>
+<text id="n41" name="pauseHint" xy="600,500" size="720,70" text="休息一下，星球会等你。" fontSize="29" color="#95b7ba" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="3"/></text>
+<component id="n42" name="resumeButton" src="button01" pkg="cmn00001" xy="660,640" size="600,84"><relation target="" sidePair="center-center,middle-middle"/><Button title="继续救援"/><gearDisplay controller="screen" pages="3"/></component>
+<graph id="n43" name="resultPanel" xy="480,320" size="960,525" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#f5102029" touchable="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="4,5"/></graph>
+<text id="n44" name="resultTitle" xy="520,350" size="880,110" text="" fontSize="66" color="#c1f2d5" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="4,5"/></text>
+<text id="n45" name="resultSummary" xy="550,485" size="820,110" text="" fontSize="30" color="#a9c8c8" align="center" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="4,5"/></text>
+<text id="n46" name="resultHint" xy="550,605" size="820,56" text="带着新的搭配，再出发一次。" fontSize="28" color="#91b0b3" align="center" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/><gearDisplay controller="screen" pages="4,5"/></text>
+<component id="n47" name="retryButton" src="button01" pkg="cmn00001" xy="650,705" size="620,84"><relation target="" sidePair="center-center,middle-middle"/><Button title="重新挑战星球"/><gearDisplay controller="screen" pages="4,5"/></component>
+<text id="n48" name="controls" xy="80,1055" size="1050,25" text="WASD / 方向键移动  ·  自动攻击  ·  P / Esc 暂停" fontSize="20" color="#7ea5a8" align="left" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/></text>
+<text id="n49" name="status" xy="975,1055" size="865,25" text="" fontSize="20" color="#9fb9b4" align="right" vAlign="middle" autoSize="shrink" singleLine="true"><relation target="" sidePair="center-center,middle-middle"/></text>
+<graph id="n50" name="conflictPanel" xy="460,615" size="1000,260" type="rect" lineSize="1" lineColor="#2c5558" fillColor="#fb152a33" touchable="false"><relation target="" sidePair="center-center,middle-middle"/></graph>
+<text id="n51" name="conflictTitle" xy="500,635" size="920,74" text="存档冲突：本次进度已保留，请选择保存方式。" fontSize="28" color="#ffd9ab" align="center" vAlign="middle" autoSize="shrink" singleLine="false"><relation target="" sidePair="center-center,middle-middle"/></text>
+<component id="n52" name="localButton" src="button01" pkg="cmn00001" xy="510,745" size="430,75"><relation target="" sidePair="center-center,middle-middle"/><Button title="保存本次进度"/></component>
+<component id="n53" name="cloudButton" src="button01" pkg="cmn00001" xy="980,745" size="430,75"><relation target="" sidePair="center-center,middle-middle"/><Button title="使用云端记录"/></component>
+</displayList>
 </component>

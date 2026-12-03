@@ -30,8 +30,7 @@ metadata:
 | 文档 | 一句话 |
 |------|--------|
 | [`features/_TEMPLATE.md`](features/_TEMPLATE.md) | 新功能文档模板——新增功能记录时照此建 `features/<名称>.md`,多了再按领域分子目录 |
-
-> 暂无正式功能文档。
+| [features/planet-journey.md](features/planet-journey.md) | 星球救援旅程——已确认的割草、装备组合、单局节奏和星球目标;讨论玩法结构与成长规则前查 |
 
 ## bug-wall(bug 墙)
 

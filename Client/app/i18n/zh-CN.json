@@ -12,5 +12,13 @@
   "Common/Confirm/ok": "确定",
   "Common/Loading/text": "加载中…",
   "Main/MainView/title": "你好，LGUI",
-  "Main/MainView/button": "点我"
+  "Main/MainView/button": "点我",
+  "progress.localReady": "本机试玩 · 救援进度保存在此浏览器",
+  "progress.localSaved": "救援进度已保存到本机",
+  "progress.cloudReady": "云端救援进度已读取",
+  "progress.cloudSaved": "救援进度已保存到云端",
+  "progress.cloudSelected": "已使用云端记录，本次未同步进度已放弃",
+  "progress.guest": "游客试玩 · 本次救援不会写入云端",
+  "progress.error": "进度未同步，请保留当前页面（{code}）",
+  "progress.conflict": "云端记录已变化。本次救援仍保留，请选择保留本次进度或使用云端记录。"
 }

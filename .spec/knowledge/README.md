@@ -31,6 +31,7 @@ metadata:
 |------|--------|
 | [`features/_TEMPLATE.md`](features/_TEMPLATE.md) | 新功能文档模板——新增功能记录时照此建 `features/<名称>.md`,多了再按领域分子目录 |
 | [features/planet-journey.md](features/planet-journey.md) | 星球救援旅程——已确认的割草、装备组合、单局节奏和星球目标;讨论玩法结构与成长规则前查 |
+| [features/first-playable.md](features/first-playable.md) | 首个试玩的移动、战斗、装备、Boss 与进度范围——开发或验收首版时查 |
 
 ## bug-wall(bug 墙)
 

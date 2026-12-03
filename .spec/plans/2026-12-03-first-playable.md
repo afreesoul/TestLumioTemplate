@@ -1,5 +1,5 @@
 ---
-status: pending
+status: in_progress
 ---
 
 # 末日旅行首个可玩版本

@@ -1,38 +1,45 @@
 # Client（客户端）
 
-末日旅行的客户端。发布目标：Lumio（Agent 代定，可以改）。技术路线：网页，界面用 LGUI（Agent 代定，可以改）。
+《末日旅行》首个试玩，网页 + LGUI 0.6.0，SDK 2.11.2。
 
-## 放什么
+## 启动与构建
 
-- `app/`：网页工程（LGUI 工程）。客户端代码、界面、客户端用到的资源都放在工程里。**现在还没建**，见下面「怎么建工程」。
+先安装 LGUI 插件（见 `.spec/knowledge/lumio-platform/lgui.md`），在 `Client/app/` 执行：
 
-## 怎么建工程
+```powershell
+npm ci
+npm run dev
+```
 
-初始化只建了这个目录和本文件。建工程是初始化之后的第一步：
+打开 http://127.0.0.1:4173/ 。需要 Node 24 或以上；本机已使用 Node 26.14.0。Node 刚安装尚未刷新 PATH 时，可临时将 `C:/Program Files/nodejs` 加入当前终端 PATH。
 
-- 装 LGUI：按 `.spec/knowledge/lumio-platform/lgui.md`「装 LGUI」，Claude Code 和 Codex 各有安装命令；装完先跑 `lgui doctor`。
-- 在仓库根目录跑 `lgui init Client/app --name testlumiotemplate`（`lgui init` 只接受不存在或空的目录）。工程里会带 LGUI 自己的 `AGENTS.md` / `CLAUDE.md`，在 `Client/app/` 里干活时也要遵守它们。
-- 把常用命令写进 `Client/app/package.json` 的 `scripts`（照 `lgui.md`「建工程」那一段），以后在 `Client/app/` 里用 `npm run check`、`npm test`、`npm run verify`、`npm run dev`，其他命令用 `npm run lgui -- <命令>`，不用每次手写插件目录的长路径。它们经 `.spec/tools/lgui.mjs` 找到已装的 LGUI 插件；Node 刚装好、还不在 PATH 上时的跑法见 `.spec/knowledge/lumio-platform/environment.md`。
+```powershell
+npm run check
+npm test
+npm run lgui -- test tests/layout.test.ts --browser
+npm run verify
+npm run build
+npm run pack
+```
 
-- 接 Lumio：在 `Client/app/` 里装 SDK、加 Lumio Service、写 `lumio.json`，按 `lgui.md`「接 Lumio」和 `.spec/knowledge/lumio-platform/sdk.md`、`publishing.md`。正式构建和打包用 `node .spec/tools/lgui-build-web.mjs` 和 `node .spec/tools/lumio-pack.mjs`，ZIP 输出到 `Builds/lumio-platform/`。
+正式网页输出 `Builds/lumio-platform/web/`，ZIP 输出 `Builds/lumio-platform/testlumiotemplate.zip`。正式版需要 Lumio 启动上下文；在本机试玩使用开发服务器。没有向外上传或发布。
 
-- 把构建和测试命令（`lgui test`、`lgui verify` 等）补进 `.spec/AGENTS.md`「收口门槛」和 `.spec/knowledge/standards/testing.md`。
+## 怎么玩
 
-以后更新 LGUI：先更新插件，再在 `Client/app/` 里跑 `lgui upgrade`，见 `.spec/knowledge/lumio-platform/lgui.md`「更新 LGUI」。
+开始救援后，用 WASD 或方向键移动，武器自动攻击。靠近掉落经验升级，在三选一界面选武器或芯片；P 或 Esc 暂停。第 10 分钟出现最终 Boss，躲开预警、击败 Boss 拯救星球。失败可重试；重玩重置装备。首版仅开放一个星球。
 
-不用 LGUI、自己画界面（Canvas、Phaser、PixiJS 等）时，按 `.spec/knowledge/lumio-platform/web-project.md` 建 Vite + TypeScript 工程，同样放在 `Client/app/`。
+先试连射枪 + 贯穿芯片，或电弧发生器 + 过载芯片。对比清怪方式，再试环绕刃保护近身、爆破弹处理密集敌群。完整试玩后重点反馈：前期是否过慢、升级选择是否清楚、组合是否有明显差异、Boss 预警能否看懂。
 
-> 英文工程名为 `testlumiotemplate`，按现有项目英文名规范化（Agent 代定，可以改）。
+本机试玩进度保存在当前浏览器；清理浏览器数据会清除它。正式版使用 Lumio 云存档；游客可玩，云存档失败或冲突会明确提示，不自动覆盖。
 
-## 依赖
+## 文件与边界
 
-- 可以读 `Config/` 的配表和配置。
+- `app/src/modules/common/GameModel.ts`：纯数据契约。
+- `app/src/modules/battle/BattleModel.ts`：确定性战斗内核。
+- `app/src/modules/main/`：LGUI Model、Controller、View。
+- `app/src/modules/progress/LumioService.ts`：进度服务和 SDK 唯一入口。
+- `app/host/`：Canvas 2D 绘制、框架分流后的输入与帧。
+- `app/ui/`：界面 XML；`app/i18n/`：文案；`app/tests/`：行为测试。
+- `../Config/game.ts`：唯一游戏数值表，初始平衡推断待验证。
 
-- 不引用 `Tools/`。
-
-## 不准做什么
-
-- 数值不写死在代码里，放 `Config/`。
-- 构建产物不放在这里，放 `Builds/`。
-- 不手改 LGUI 生成的文件，改生成源再重新生成（哪些是生成物见 `.spec/knowledge/standards/code-style.md`「生成物」）。
-- 不改工程里的 LGUI 框架副本（`Client/app/.lgui/framework/`）。框架有问题就报给 LGUI（https://github.com/LumioGames/LGUI/issues ），记进 bug 墙（归因「框架」），工程里先用不改框架的写法绕开；框架副本只由 `lgui init` / `lgui upgrade` 更新。
+模块遵循 LGUI 文件后缀命名；纯战斗规则放 Model，网页画布代码只放 host。可读 Config，不引用 Tools。`.lgui/framework/` 由 LGUI 管理，不手改；`.lgui/build/` 为工具缓存，不搬动、不提交；正式构建只放 Builds。

@@ -23,10 +23,16 @@
 
 ## 收口门槛
 
-收口门槛命令。何时跑见 `knowledge/standards/testing.md`「什么时候跑」；spec-lint 只提示、不挡交付，见 `rules/system.md`「工程红线」。初始只有结构检查；建好工程后，把构建和测试命令补在这里。
+收口门槛命令。何时跑见 `knowledge/standards/testing.md`「什么时候跑」；spec-lint 只提示、不挡交付，见 `rules/system.md`「工程红线」。下面 npm 命令在 Client/app 执行。
 
 ```bash
 node .spec/tools/spec-lint.mjs
+npm run check
+npm test
+npm run lgui -- test tests/layout.test.ts --browser
+npm run verify
+npm run build
+npm run pack
 ```
 
 ## 项目专属约定

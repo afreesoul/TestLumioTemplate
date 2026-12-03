@@ -56,4 +56,8 @@ SDD / TDD 两种模式，写计划时先定走哪种：在计划开头用一句�
 
 ## 项目测试栈与命令
 
-> 待完善（建工程时）：填写测试框架、各层运行命令、截图验收的做法，并把默认要跑的命令补进 `.spec/AGENTS.md`「收口门槛」。例：LGUI 工程用 `lgui test` 和 `lgui verify`（见 `knowledge/lumio-platform/lgui.md`）；Unity 工程用 Unity Test Framework。
+LGUI 0.6.0 自带 node:test、严格断言和确定性 headless 环境，测试文件在 Client/app/tests。开发中只跑新增文件，例如 `npm run lgui -- test tests/battle.test.ts`。全量 `npm test`；真实布局 `npm run lgui -- test tests/layout.test.ts --browser`。SDK 适配测试注入接口，不能据此宣称平台线上权限已验证。
+
+截图用 `npm run verify`，读取 Client/app/.lgui/build/verify 中 1920×1080、1280×720 和 1024×768 的真实截图，不移动缓存。浏览器交互还需覆盖开始、移动、升级选择、暂停和重试。完整时序可以通过固定步长模拟验证；实际手感、最低设备性能和 10～15 分钟平衡仍须完整试玩。
+
+构建和包检查用 `npm run build`、`npm run pack`，输出 Builds/lumio-platform；检查正式 app.js 不含 simulated_friend。完整收口命令入口见 .spec/AGENTS.md。

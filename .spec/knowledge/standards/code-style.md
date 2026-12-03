@@ -46,7 +46,7 @@ metadata:
 | `Client/app/.lgui/project.json` | 不是生成物（工程配置） | 它自己 | — | 能 | 提交 |
 | `Client/app/ui/assets/<包>/` 里拆出来的图，和 `package.xml` 里对应的登记 | 受版本管理的生成物 | `Client/app/ui/art-src/` 里的原图和拆图参数 | `lgui art cut`、`lgui art split` | 不能；改原图或参数重新拆，否则下次拆图会盖掉 | 提交 |
 | `Client/app/.lgui/build/`（类型、预览、headless、测试、`verify/` 截图、`art/` 拆图检查图） | 工具缓存 | `ui/`、`src/`、`i18n/` | `lgui dev`、`test`、`verify`、`art cut` 自动写 | 不能；验收截图从这里看，不搬走 | 不提交 |
-| `Client/app/dist/` | 构建产物 | 工程源码 | `npm run build` | 不能 | 不提交 |
+| `Builds/lumio-platform/web/` | 构建产物 | 工程源码 | `npm run build` | 不能 | 不提交 |
 | `Builds/<目标>/` | 构建产物 | 工程源码 | 打包命令（如 `npm run pack`） | 不能 | 不提交，只有 `Builds/README.md` 提交 |
 | `node_modules/` | 工具缓存 | `package.json` 和锁文件 | `npm install` | 不能 | 不提交 |
 
@@ -54,4 +54,4 @@ metadata:
 
 网页路线默认使用 TypeScript 严格模式（`strict: true`），界面用 LGUI（Agent 代定，可以改）；遵守 LGUI 工程自带的 `AGENTS.md`。
 
-待完善（建工程时）：补上 formatter / linter 的配置位置。
+严格类型与 MVC/UI/i18n 校验使用 `npm run check`，配置在 Client/app/tsconfig.json 和 .lgui/project.json；未另加 formatter。LGUI 0.6.0 强制 src/modules/<模块> 下的文件以 Model、View、Controller 或 Service 结尾，公共数据契约放 common/GameModel.ts，战斗纯逻辑放 battle/BattleModel.ts。

@@ -11,17 +11,19 @@
 
 ## 有哪些表
 
-> 待完善（定玩法时）：列出每张表（管什么、主键）。
+`game.ts` 导出 `gameConfig`：planet（星球 id）、world、simulation、player、experience、spawning、enemies（敌人 id）、boss、weapons（武器 id）、chips（芯片 id）、save、presentation。
+
+所有初始平衡为推断待验证，Boss 出场时间引用已批准的约 10 分钟目标。验证方式是完整局试玩，观察升级、受伤、组合成型和 Boss 击杀耗时。
 
 ## 格式
 
-> 待完善（定玩法时）：默认 JSON，一张表一个文件，UTF-8。用表格软件编辑时，写清楚怎么导出成 JSON（导出脚本放 `Tools/`）。
+当前用无依赖 TypeScript 数据表，客户端通过相对路径直接导入。`validateGameConfig` 只校验数据与交叉引用，不含战斗规则。时间单位毫秒，速度单位世界像素/秒，距离为世界像素。
 
 客户端工程读不到仓根的 `Config/` 时（例如 Unity 只打包 `Assets/` 下的文件），默认由 `Tools/` 里的导出脚本把 `Config/` 复制进工程。复制出来的是生成物，不手改，改 `Config/` 再重新导出。
 
 ## 命名
 
-> 待完善（定玩法时）：默认文件名用 kebab-case（如 `level-list.json`），字段名用 camelCase。
+文件名小写，字段名 camelCase，武器/芯片/敌人用稳定的英文 id。
 
 ## 依赖
 
@@ -29,5 +31,5 @@
 
 ## 不准做什么
 
-- 不放代码逻辑，只放数据和格式定义。
+- 只放数据、格式定义与数据校验，不放战斗或存档业务逻辑。
 - 改了字段要同步改读它的代码和测试，不留两套格式并存。

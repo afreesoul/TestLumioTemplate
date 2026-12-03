@@ -8,10 +8,12 @@
   "scripts": {
     "lgui": "node ../../.spec/tools/lgui.mjs",
     "check": "node ../../.spec/tools/lgui.mjs check",
-    "test": "node ../../.spec/tools/lgui.mjs test",
+    "test": "npm run test:logic && npm run test:layout",
     "verify": "node ../../.spec/tools/lgui.mjs verify",
     "dev": "node ../../.spec/tools/lgui.mjs dev",
     "build": "node ../../.spec/tools/lgui-build-web.mjs . ../../Builds/lumio-platform/web",
-    "pack": "node ../../.spec/tools/lumio-pack.mjs ../../Builds/lumio-platform/web ../../Builds/lumio-platform/testlumiotemplate.zip"
+    "pack": "node ../../.spec/tools/lumio-pack.mjs ../../Builds/lumio-platform/web ../../Builds/lumio-platform/testlumiotemplate.zip",
+    "test:logic": "node ../../.spec/tools/lgui.mjs test tests/config.test.ts tests/battle.test.ts tests/progress.test.ts tests/main.test.ts",
+    "test:layout": "node ../../.spec/tools/lgui.mjs test tests/layout.test.ts --browser"
   }
 }

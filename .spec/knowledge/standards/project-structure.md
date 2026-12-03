@@ -12,7 +12,13 @@ metadata:
 
 ## 模块
 
-> 待完善（初始化时）：按立项答案生成本项目的模块表（每个模块一行：放什么、README 链接）。
+| 模块 | 放什么 | 说明 |
+| --- | --- | --- |
+| `Client/` | 客户端，网页 + LGUI 工程 | [README](../../../Client/README.md) |
+| `Config/` | 游戏配表和通用配置 | [README](../../../Config/README.md) |
+| `Art/` | 美术源文件 | [README](../../../Art/README.md) |
+| `Tools/` | 开发工具 | [README](../../../Tools/README.md) |
+| `Builds/` | 按发布目标保存的构建产物 | [README](../../../Builds/README.md) |
 
 可选的模块：
 
@@ -29,13 +35,12 @@ metadata:
 
 ```
 Config  ←  Client
-Config  ←  Server
 Tools   →  （读写各模块的文件，但产品代码不引用它）
 ```
 
 - `Config` 不依赖任何模块。
-- `Client` 和 `Server` 可以读 `Config`，反过来不行；`Client` 和 `Server` 之间只通过 `Config` 里的协议对齐，不互相引用代码。
-- 产品代码（`Client`、`Server`）不引用 `Tools`。
+- `Client` 可以读 `Config`，反过来不行。
+- 产品代码（`Client`）不引用 `Tools`。
 - 对应的红线见 `.spec/rules/project.md`。
 
 ## 工程内部按模块组织
@@ -59,7 +64,6 @@ Tools   →  （读写各模块的文件，但产品代码不引用它）
 | --- | --- |
 | 客户端代码、界面、客户端资源 | `Client/` 下的工程里 |
 | 数值表、道具表、关卡表 | `Config/` |
-| 客户端和服务端共用的消息格式、存档格式、错误码 | `Config/`（有 `Server/` 时） |
 | 美术源文件、参考图、出图提示词 | `Art/` |
 | 打包脚本、检查脚本、数据转换脚本 | `Tools/` |
 | 构建出来的东西 | `Builds/<目标>/`，不进 git |

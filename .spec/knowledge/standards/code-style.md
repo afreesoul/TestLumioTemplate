@@ -12,7 +12,7 @@ metadata:
 
 ## 文档与注释的语言
 
-> 待完善（初始化时）：默认跟用户说话的语言一致，`.spec/` 下的项目文件、各模块 README 和代码注释都用这一种。要文档和注释用不同语言，在这里分开写明。
+项目文档和代码注释使用中文，与用户沟通语言一致。
 
 - 框架文件（`rules/system.md`、`skills/` 里模板自带的技能等）保持原样，不跟着改语言。
 - knowledge 文档的 `metadata.status` 只能取 `设计中` / `实施中` / `已交付` / `历史归档`——这是 `spec-lint` 内置的枚举，用英文写文档时也保持这四个中文值。
@@ -47,11 +47,11 @@ metadata:
 | `Client/app/ui/assets/<包>/` 里拆出来的图，和 `package.xml` 里对应的登记 | 受版本管理的生成物 | `Client/app/ui/art-src/` 里的原图和拆图参数 | `lgui art cut`、`lgui art split` | 不能；改原图或参数重新拆，否则下次拆图会盖掉 | 提交 |
 | `Client/app/.lgui/build/`（类型、预览、headless、测试、`verify/` 截图、`art/` 拆图检查图） | 工具缓存 | `ui/`、`src/`、`i18n/` | `lgui dev`、`test`、`verify`、`art cut` 自动写 | 不能；验收截图从这里看，不搬走 | 不提交 |
 | `Client/app/dist/` | 构建产物 | 工程源码 | `npm run build` | 不能 | 不提交 |
-| `Client/unity/` 里 LGUI 导出的界面和代码（Unity 路线） | 受版本管理的生成物 | `Client/app/` | `lgui unity export` | 不能；改 `app/` 再导出 | 提交 |
-| `Client/unity/Assets/StreamingAssets/Config/`（Unity 路线） | 受版本管理的生成物 | `Config/` | `Tools/` 里的导出脚本 | 不能；改 `Config/` 再导出 | 提交 |
 | `Builds/<目标>/` | 构建产物 | 工程源码 | 打包命令（如 `npm run pack`） | 不能 | 不提交，只有 `Builds/README.md` 提交 |
 | `node_modules/` | 工具缓存 | `package.json` 和锁文件 | `npm install` | 不能 | 不提交 |
 
 ## 语言 / 框架特定风格
 
-> 待完善（建工程时）：初始化时先按技术路线写默认值，建工程时补上 formatter / linter 的配置位置。例：网页路线用 TypeScript 严格模式（`strict: true`），界面用 LGUI 时遵守 LGUI 工程自带的 `AGENTS.md`；Unity 路线用 C#，遵守 Unity 官方命名惯例。
+网页路线默认使用 TypeScript 严格模式（`strict: true`），界面用 LGUI（Agent 代定，可以改）；遵守 LGUI 工程自带的 `AGENTS.md`。
+
+待完善（建工程时）：补上 formatter / linter 的配置位置。

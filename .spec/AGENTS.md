@@ -1,18 +1,25 @@
 # 项目中心文档
 
-状态：未初始化
-
-> 未初始化时，Agent 先按 [`skills/lumio-init/SKILL.md`](skills/lumio-init/SKILL.md) 带用户初始化：问几个立项问题，生成模块目录、README 和规范，再问要不要接着聊玩法、美术。初始化结束时删掉 `skills/lumio-init/` 和这段提示，把上面的状态改成「已初始化」。
+状态：已初始化
 
 本文件只写本项目独有的东西：项目是什么、模块、收口门槛。工作方式和通用红线在 [`rules/system.md`](rules/system.md)，本项目的红线在 [`rules/project.md`](rules/project.md)，这里不复述。框架文件清单见 [`skills/lumio-update/SKILL.md`](skills/lumio-update/SKILL.md)。
 
 ## 项目是什么
 
-（初始化时填写四行摘要：一句话、发布目标、引擎和界面、有没有自己的服务端。以 `knowledge/project.md` 为准。）
+- 一句话：《末日旅行》，一款类幸存者的肉鸽游戏。
+- 发布目标：Lumio（Agent 代定，可以改）。
+- 引擎和界面：网页 + LGUI（Agent 代定，可以改）。
+- 服务端：没有自己的服务端代码（Agent 代定，可以改）。
+
+以 `knowledge/project.md` 为准。
 
 ## 模块
 
-（初始化时填写：顶层模块和各自的 README。划分规则见 `knowledge/standards/project-structure.md`。）
+- [`Client/README.md`](../Client/README.md)：客户端，网页 + LGUI 工程。
+- [`Config/README.md`](../Config/README.md)：游戏配表和通用配置。
+- [`Art/README.md`](../Art/README.md)：美术源文件。
+- [`Tools/README.md`](../Tools/README.md)：开发工具。
+- [`Builds/README.md`](../Builds/README.md)：按发布目标保存的构建产物。
 
 ## 收口门槛
 
@@ -24,4 +31,4 @@ node .spec/tools/spec-lint.mjs
 
 ## 项目专属约定
 
-（可选。只写与 `rules/system.md`「工作方式」「不同」或「更严」的部分，相同的不要复制过来。）
+暂无额外约定。

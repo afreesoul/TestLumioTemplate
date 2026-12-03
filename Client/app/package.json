@@ -4,5 +4,14 @@
   "type": "module",
   "dependencies": {
     "@lumiogames/sdk": "2.11.2"
+  },
+  "scripts": {
+    "lgui": "node ../../.spec/tools/lgui.mjs",
+    "check": "node ../../.spec/tools/lgui.mjs check",
+    "test": "node ../../.spec/tools/lgui.mjs test",
+    "verify": "node ../../.spec/tools/lgui.mjs verify",
+    "dev": "node ../../.spec/tools/lgui.mjs dev",
+    "build": "node ../../.spec/tools/lgui-build-web.mjs . ../../Builds/lumio-platform/web",
+    "pack": "node ../../.spec/tools/lumio-pack.mjs ../../Builds/lumio-platform/web ../../Builds/lumio-platform/testlumiotemplate.zip"
   }
 }

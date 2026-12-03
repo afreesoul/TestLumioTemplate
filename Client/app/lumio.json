@@ -1,0 +1,18 @@
+{
+  "entry": "index.html",
+  "engine": false,
+  "capabilities": ["identity.basic", "save"],
+  "data": {
+    "slots": {
+      "progress": {
+        "maxBytes": 32768,
+        "maxKeys": 128,
+        "maxDepth": 6,
+        "writer": "player",
+        "visibility": "self"
+      }
+    }
+  },
+  "locales": ["zh-CN"],
+  "defaultLocale": "zh-CN"
+}

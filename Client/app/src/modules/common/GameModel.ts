@@ -1,4 +1,4 @@
-import type { gameConfig } from '../../../../Config/game';
+import type { gameConfig } from '../../../../../Config/game';
 
 export type WeaponId = keyof typeof gameConfig.weapons;
 export type ChipId = keyof typeof gameConfig.chips;

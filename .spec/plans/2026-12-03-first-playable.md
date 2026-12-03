@@ -52,7 +52,7 @@ LGUI 0.6.0 管理 UI、画布、输入、生命周期；host 中用浏览器 Can
 
 ### Task 3（wave 1）：本地与云端救援进度
 
-**Files**：新增 Client/app/src/modules/progress/LumioService.ts、Client/app/tests/progress.test.ts。
+**Files**：新增 Client/app/src/modules/progress/LumioService.ts、Client/app/tests/progress.test.ts。共享 ProgressPort 可选 dispose?():void 由主 Agent 统一补入，宿主卸载时释放 SDK。
 **共享写入物**：lumio.json 声明 progress 槽，由主 Agent 写；不修改 package/锁。
 **Interfaces**：使用 Task 1 的 ProgressPort、ProgressData、ProgressResult、LocalStore，导出 createProgressService(local:LocalStore|null):ProgressPort。local 非 null 是显式本机持久化服务，null 是真实 Lumio 云端服务；host 只在 LGUI_DEV 为真时提供 local。可导出接受 SDK 最低必要结构的云服务类用于测试真实业务路径。
 **复用**：SDK 2.11.2 connectLumioFromLaunch、save API，无模拟器依赖。

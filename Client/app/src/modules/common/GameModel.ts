@@ -124,6 +124,7 @@ export interface ProgressResult {
   cloud?: ProgressData;
 }
 export interface ProgressPort {
+  dispose?(): void;
   load(): Promise<ProgressResult>;
   rescue(planetId: string): Promise<ProgressResult>;
   resolveConflict(choice: 'local' | 'cloud'): Promise<ProgressResult>;

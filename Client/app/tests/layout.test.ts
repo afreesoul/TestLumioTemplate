@@ -14,7 +14,7 @@ const progress: ProgressPort = {
 
 for (const [width, height] of [[1280, 720], [1920, 1080], [1024, 768]]) {
   test(`布局 ${width}×${height}：开始、暂停、继续、重试按钮位于界面内并可点击`, async () => {
-    const app = lgui.app({ services: { progress: () => progress }, async start() { await lgui.ui.open(MainView); await mainController.init(); } });
+    const app = lgui.app({ backend: 'h5', services: { progress: () => progress }, async start() { await lgui.ui.open(MainView); await mainController.init(); } });
     const t = await lgui.testing.start(app, { screen: { width, height } });
     const inside = (name: string) => {
       const root = lgui.ui.find('Main/MainView');
@@ -25,6 +25,14 @@ for (const [width, height] of [[1280, 720], [1920, 1080], [1024, 768]]) {
       assert.ok(rect.width > 0 && rect.height > 0);
       assert.equal(t.enabled(`Main/MainView.${name}`), true);
     };
+    const root = lgui.ui.find('Main/MainView');
+    assert.ok(root);
+    for (const name of ['controls', 'status']) {
+      const text = lgui.ui.find(`Main/MainView.${name}`);
+      assert.ok(text);
+      const bottomGap = root.y + root.height - text.y - text.height;
+      assert.ok(bottomGap >= root.height * 8 / 1080, `${name} 底部留白不足`);
+    }
     inside('button');
     await t.click('Main/MainView.button');
     assert.equal(mainModel.get().run.phase, 'running');

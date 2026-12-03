@@ -27,12 +27,12 @@ function cloud(initial: ProgressData|null = null, initialRevision = 7) {
   const sdk: ProgressSdk = {dispose:()=>{disposals++;},session:{signedIn:true,capabilities:{save:'available'}},save:{
     async read() {
       reads++;
-      if (readCode) return {ok:false,failure:{code:readCode}};
+      if (readCode) return {ok:false,failure:{code:readCode,retryable:false,clientAction:'none'}};
       return {ok:true,value:value===null?null:{value:value as Parameters<ProgressSdk['save']['write']>[1],revision,updatedAt:0,writer:'player'}};
     },
     async write(_slot,next,options) {
       writes++; expected.push(options.expectedRevision); written=next;
-      if (writeCode) return {ok:false,failure:{code:writeCode}};
+      if (writeCode) return {ok:false,failure:{code:writeCode,retryable:false,clientAction:'none'}};
       if (conflict) { conflict=false; revision++; value=empty(); return {ok:true,value:{conflict:{value:{version:1,rescuedPlanets:[]},revision,updatedAt:0,writer:'player'}}}; }
       value=next; revision++; return {ok:true,value:{revision}};
     },

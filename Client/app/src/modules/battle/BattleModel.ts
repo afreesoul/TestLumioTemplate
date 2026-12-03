@@ -110,8 +110,10 @@ function moveEnemies(run: RunState, dt: number): void {
       if (boss.phase === 'charge') { movement = { x: boss.directionX, y: boss.directionY }; speed = c.boss.chargeSpeed; }
       else if (boss.phase !== 'approach') speed = 0;
     }
-    foe.x = clamp(foe.x + movement.x * speed * elapsedSeconds, foe.radius, c.world.width - foe.radius);
-    foe.y = clamp(foe.y + movement.y * speed * elapsedSeconds, foe.radius, c.world.height - foe.radius);
+    Object.assign(foe, {
+      x: clamp(foe.x + movement.x * speed * elapsedSeconds, foe.radius, c.world.width - foe.radius),
+      y: clamp(foe.y + movement.y * speed * elapsedSeconds, foe.radius, c.world.height - foe.radius),
+    });
     if (run.player.invulnerableMs <= 0 && distanceSquared(foe, run.player) <= (foe.radius + run.player.radius) ** 2) {
       run.player.hp = Math.max(0, run.player.hp - foe.damage); run.player.invulnerableMs = c.player.invulnerableMs;
       effect(run, 'hit', run.player, run.player.radius, c.presentation.hitEffectMs);
@@ -181,7 +183,7 @@ function moveProjectiles(run: RunState, dt: number): void {
       const distance = Math.hypot(shot.targetX - shot.x, shot.targetY - shot.y);
       const travel = Math.hypot(shot.vx, shot.vy) * seconds(dt);
       if (distance <= travel || shot.ttlMs <= 0) {
-        if (distance <= travel) { shot.x = shot.targetX; shot.y = shot.targetY; }
+        if (distance <= travel) { Object.assign(shot, { x: shot.targetX, y: shot.targetY }); }
         explode(run, shot, shot.explosionRadius, shot.damage); continue;
       }
     } else if (shot.ttlMs <= 0) continue;
@@ -265,8 +267,10 @@ function fixedStep(run: RunState, dt: number, input: RunInput): void {
   run.effects = run.effects.filter(visible => visible.ttlMs > 0);
   if (run.player.hp <= 0) { run.phase = 'defeat'; return; }
   const length = Math.max(1, Math.hypot(input.x, input.y)); const dx = input.x / length; const dy = input.y / length;
-  run.player.x = clamp(run.player.x + dx * c.player.speed * seconds(dt), run.player.radius, c.world.width - run.player.radius);
-  run.player.y = clamp(run.player.y + dy * c.player.speed * seconds(dt), run.player.radius, c.world.height - run.player.radius);
+  Object.assign(run.player, {
+    x: clamp(run.player.x + dx * c.player.speed * seconds(dt), run.player.radius, c.world.width - run.player.radius),
+    y: clamp(run.player.y + dy * c.player.speed * seconds(dt), run.player.radius, c.world.height - run.player.radius),
+  });
   if (dx || dy) { run.player.facingX = dx; run.player.facingY = dy; }
   spawnWave(run, dt); moveEnemies(run, dt);
   // 接触致死的这一步不再攻击，确保与击败 Boss 同时发生时失败优先。

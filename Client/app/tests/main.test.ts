@@ -19,6 +19,7 @@ function progress() {
 }
 async function start(port: ProgressPort = progress().port) {
   const app = lgui.app({
+    backend: 'h5',
     services: { progress: () => port },
     async start() { await lgui.ui.open(MainView); await mainController.init(); },
   });
@@ -124,7 +125,7 @@ test('读取中可开始，迟到读取结束加载但不替换当前战斗', as
     async rescue() { return loaded(); },
     async resolveConflict() { return loaded(); },
   };
-  const app = lgui.app({ services: { progress: () => port }, async start() { await lgui.ui.open(MainView); } });
+  const app = lgui.app({ backend: 'h5', services: { progress: () => port }, async start() { await lgui.ui.open(MainView); } });
   const t = await lgui.testing.start(app);
   const reading = mainController.init();
   assert.equal(mainModel.get().loading, true);

@@ -23,6 +23,8 @@ npm run pack
 
 正式网页输出 `Builds/lumio-platform/web/`，ZIP 输出 `Builds/lumio-platform/testlumiotemplate.zip`。正式版需要 Lumio 启动上下文；在本机试玩使用开发服务器。没有向外上传或发布。
 
+当前 `npm test` 包含 52 条逻辑测试与 3 条真实浏览器布局测试。`npm run check` 仍会因 LumioService 的 SDK import 返回非零，这是 [LGUI 接入说明](../.spec/knowledge/lumio-platform/lgui.md) 记载的限定文件例外；其他错误已修正，变量传入的文案会有静态未使用警告。
+
 ## 怎么玩
 
 开始救援后，用 WASD 或方向键移动，武器自动攻击。靠近掉落经验升级，在三选一界面选武器或芯片；P 或 Esc 暂停。第 10 分钟出现最终 Boss，躲开预警、击败 Boss 拯救星球。失败可重试；重玩重置装备。首版仅开放一个星球。

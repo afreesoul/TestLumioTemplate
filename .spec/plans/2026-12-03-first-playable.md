@@ -1,5 +1,5 @@
 ---
-status: in_progress
+status: completed
 ---
 
 # 末日旅行首个可玩版本
@@ -73,4 +73,15 @@ LGUI 0.6.0 管理 UI、画布、输入、生命周期；host 中用浏览器 Can
 **Interfaces**：src/main.ts 注册 app 并打开 MainView；package scripts 包装 LGUI；使用现有 lgui-build-web.mjs 支持 host，正式输出到 Builds/lumio-platform/web，再 lumio-pack。
 **复用**：原有打包与检查工具，不自建替代框架。
 **验收**：全卡合入后一次完整 check/test/browser layout/verify/build/pack；SDK import 若触发唯一已知 MVC-001 例外需逐条核实；正式包无 simulated_friend；实际启动浏览器走菜单、移动、升级选择、暂停、重试，截图实际查看；完整局时长以确定性内核模拟验证 Boss/胜负，手感/性能不能据此称已验证。交付本机可玩 URL、包、按键说明和试什么。随后独立 reviewer 快审基线完整改动，修正一次、重新跑受影响检查，不二次审查。
+
+## 收口证据（2026-12-03）
+
+- npm test：52 条逻辑与 3 条真实浏览器布局全部通过，0 失败。
+- npm run check：1 错误、25 警告；唯一错误为限定 LumioService.ts 的已记录 SDK import 例外，不声称零错误。
+- npm run verify：6 张横竖截图已实际查看，电脑三尺寸可读，竖向沿用居中横版布局。浏览器开局、D 移动、自动火力、P/Esc 暂停与继续无 pageerror；升级和重试由真实浏览器测试数据验证。
+- 补充真实浏览器自然游玩：约49秒清除48敌，收集经验升至2级，三选一选择引力芯片后继续，无 pageerror；升级及恢复截图已实际查看。此次未自然触发失败，重试证据来自布局测试。
+- npm run build / npm run pack：exit 0，ZIP 7 文件、0.20 MB，根目录入口与声明齐全，无 lumio-bootstrap.js；正式网页 simulated_friend 零匹配。
+- node .spec/tools/spec-lint.mjs：spec-lint: OK。
+- 独立 reviewer 对基线 36901a1 至 85a2a04 完整差异快审：通过，无 findings；抽查战斗 20 测试全部通过，并核验生产模拟器标记与存档冲突流程。
+- 试玩 http://127.0.0.1:4173/；本地包 Builds/lumio-platform/testlumiotemplate.zip。未发布；自然局平衡与最低设备性能、线上平台连接仍待验证。
 
